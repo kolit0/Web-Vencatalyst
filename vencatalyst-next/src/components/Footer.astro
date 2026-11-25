@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import logoRojo from '../assets/img/logo-rojo.png';
+import { NAV_ITEMS, SITE } from '../data/site';
+import { CATEGORIES } from '../data/categories';
+---
+
+<footer class="relative overflow-hidden border-t border-white/10 bg-ink-950 pt-20 pb-10">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/60 to-transparent"
+  />
+
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5 space-y-5">
+        <a href="/" class="inline-block" aria-label="Vencatalyst Inicio">
+          <Image
+            src={logoRojo}
+            alt="Vencatalyst"
+            width={200}
+            height={45}
+            loading="lazy"
+            class="h-10 w-auto rounded-sm"
+          />
+        </a>
+        <p class="max-w-md text-sm leading-relaxed text-silver-400">
+          Fabricación de compuestos químicos especializados para la industria venezolana e
+          internacional: maquila, investigación y desarrollo a la medida y servicios analíticos.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href={SITE.contact.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-silver-200 transition-colors hover:border-brand-500/50 hover:text-white"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+            <span>{SITE.contact.instagramHandle}</span>
+          </a>
+
+          <a
+            href={SITE.contact.whatsappDefault}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-silver-200 transition-colors hover:border-emerald-500/50 hover:text-white"
+          >
+            <span>WhatsApp directo</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-3 lg:col-span-7">
+        <div>
+          <h2 class="font-display text-xs font-semibold uppercase tracking-widest text-silver-400">
+            Navegación
+          </h2>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            {
+              NAV_ITEMS.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="text-silver-200 transition-colors hover:text-brand-400"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-display text-xs font-semibold uppercase tracking-widest text-silver-400">
+            Categorías
+          </h2>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            {
+              CATEGORIES.map((cat) => (
+                <li>
+                  <a
+                    href={`/Productos/${cat.routeSlug}`}
+                    class="text-silver-200 transition-colors hover:text-brand-400"
+                  >
+                    {cat.shortLabel}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-display text-xs font-semibold uppercase tracking-widest text-silver-400">
+            Planta Valencia
+          </h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-silver-400">
+            <li class="leading-relaxed">{SITE.contact.addressLine1}</li>
+            <li>{SITE.contact.addressLine2}</li>
+            <li>
+              <a href={SITE.contact.phoneHref} class="text-silver-200 hover:text-white">
+                {SITE.contact.phone}
+              </a>
+            </li>
+            <li>
+              <a href={SITE.contact.emailHref} class="text-silver-200 hover:text-white">
+                {SITE.contact.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      aria-hidden="true"
+      class="mt-14 select-none overflow-hidden border-y border-white/5 py-4 text-center"
+    >
+      <span class="font-display text-[clamp(3rem,13vw,9.5rem)] font-bold uppercase leading-none tracking-tighter text-white/[0.04]">
+        VENCATALYST
+      </span>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-silver-400 md:flex-row">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-start">
+        <p>Copyright © 2024–2026 Vencatalyst | Todos los derechos reservados.</p>
+        <span aria-hidden="true" class="hidden text-white/20 sm:inline">·</span>
+        <p class="flex flex-wrap items-center gap-2 text-silver-300">
+          <span>Hecho por <strong class="font-semibold text-white">kolit0</strong></span>
+          <a
+            href="https://github.com/kolit0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub de kolit0"
+            class="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-silver-200 transition-colors hover:border-brand-500/50 hover:text-white"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a
+            href="mailto:oj.kolodev@gmail.com"
+            class="text-silver-300 underline decoration-white/20 underline-offset-2 transition-colors hover:text-brand-400 hover:decoration-brand-400"
+          >
+            oj.kolodev@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="#main-content"
+          class="inline-flex items-center gap-1.5 text-silver-200 transition-colors hover:text-white"
+        >
+          <span>Volver arriba</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+
+        <a
+          href="/Admin"
+          aria-label="Acceso administrativo de productos"
+          title="Gestión de catálogo"
+          class="inline-flex size-7 items-center justify-center rounded-lg text-silver-600/35 opacity-25 transition-all duration-300 hover:bg-white/5 hover:text-brand-400 hover:opacity-100 focus-visible:opacity-100"
+        >
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

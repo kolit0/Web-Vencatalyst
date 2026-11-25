@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import Contact from '../../components/Contact.astro';
+import { CATEGORIES, type CategoryMeta } from '../../data/categories';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { categoria: category.routeSlug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryMeta;
+}
+
+const { category } = Astro.props;
+---
+
+<BaseLayout
+  title={`${category.shortLabel} — Productos ${SITE.name}`}
+  description={category.summary}
+  canonicalPath={`/Productos/${category.routeSlug}`}
+  currentPath={`/Productos/${category.routeSlug}`}
+>
+  <PageHero
+    title={category.title}
+    eyebrow={`División ${category.index} · ${category.shortLabel}`}
+    subtitle={category.summary}
+    activeRouteSlug={category.routeSlug}
+  />
+
+  <ProductGrid category={category} />
+  <Contact />
+</BaseLayout>

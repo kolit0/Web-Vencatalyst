@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Services from '../components/Services.astro';
+import Plant from '../components/Plant.astro';
+import ProductLines from '../components/ProductLines.astro';
+import Categories from '../components/Categories.astro';
+import Contact from '../components/Contact.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`${SITE.name} — Química de Precisión para la Industria`}
+  description={SITE.description}
+  canonicalPath="/"
+  currentPath="/Inicio"
+>
+  <Hero />
+  <Marquee />
+  <Manifesto />
+  <Services />
+  <Plant />
+  <ProductLines />
+  <Categories />
+  <Contact />
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import { INDUSTRIES } from '../data/site';
+---
+
+<section
+  aria-label="Sectores industriales atendidos"
+  class="border-y border-white/10 bg-ink-900/75 py-4 backdrop-blur-md"
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 pb-3 lg:px-10">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-silver-400">
+      Sectores donde operan nuestros compuestos
+    </p>
+    <button
+      type="button"
+      data-marquee-toggle
+      aria-controls="industries-marquee-track"
+      class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-silver-200 transition-colors hover:border-brand-500/50 hover:text-white"
+    >
+      Pausar
+    </button>
+  </div>
+
+  <div class="marquee-wrap overflow-hidden">
+    <div id="industries-marquee-track" class="marquee-track" data-paused="false">
+      <ul class="flex items-center gap-6 px-3">
+        {
+          INDUSTRIES.map((sector) => (
+            <li class="flex shrink-0 items-center gap-6">
+              <span class="font-display text-lg font-semibold uppercase tracking-wide text-silver-50 sm:text-xl">
+                {sector}
+              </span>
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-brand-500"
+              />
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="marquee-duplicate flex items-center gap-6 px-3" aria-hidden="true">
+        {
+          INDUSTRIES.map((sector) => (
+            <li class="flex shrink-0 items-center gap-6">
+              <span class="font-display text-lg font-semibold uppercase tracking-wide text-silver-50 sm:text-xl">
+                {sector}
+              </span>
+              <span class="size-1.5 rounded-full bg-brand-500" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

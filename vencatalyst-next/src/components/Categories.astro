@@ -1,0 +1,70 @@
+---
+import { CATEGORIES } from '../data/categories';
+---
+
+<section
+  aria-labelledby="categorias-heading"
+  class="relative border-t border-white/10 bg-ink-950 py-24 sm:py-32"
+>
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-400">
+          Catálogo Dinámico
+        </p>
+        <h2
+          id="categorias-heading"
+          class="mt-3 font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-none text-white"
+        >
+          Categorías de Aplicación
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-silver-400">
+        Selecciona una división para consultar formulaciones vigentes, presentaciones, pictogramas
+        de peligro y fichas técnicas en tiempo real.
+      </p>
+    </div>
+
+    <div class="mt-12 divide-y divide-white/10 border-y border-white/10">
+      {
+        CATEGORIES.map((cat) => (
+          <a
+            href={`/Productos/${cat.routeSlug}`}
+            class="reveal-up group relative flex flex-col justify-between gap-5 overflow-hidden px-3 py-7 transition-colors duration-300 hover:bg-brand-500/10 md:flex-row md:items-center md:px-6 md:py-8"
+          >
+            <span
+              aria-hidden="true"
+              class="absolute inset-y-0 left-0 w-1 scale-y-0 bg-brand-500 transition-transform duration-300 ease-out group-hover:scale-y-100"
+            />
+
+            <div class="flex items-baseline gap-5 md:gap-8">
+              <span class="font-mono text-sm font-semibold text-brand-400">{cat.index}</span>
+              <div>
+                <h3 class="font-display text-2xl font-bold text-white transition-transform duration-300 group-hover:translate-x-2 sm:text-4xl">
+                  {cat.shortLabel}
+                </h3>
+                <p class="mt-1.5 max-w-xl text-sm text-silver-400">{cat.summary}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 pl-9 md:pl-0">
+              <div class="hidden flex-wrap justify-end gap-2 lg:flex">
+                {cat.applications.map((app) => (
+                  <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-silver-200">
+                    {app}
+                  </span>
+                ))}
+              </div>
+              <span
+                aria-hidden="true"
+                class="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-all duration-300 group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

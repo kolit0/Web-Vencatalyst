@@ -1,0 +1,218 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section
+  id="Contacto"
+  aria-labelledby="contacto-heading"
+  class="relative border-t border-white/10 bg-ink-900/70 py-24 sm:py-32"
+>
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5 flex flex-col justify-between gap-10">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-400">
+            Atención Técnica y Comercial
+          </p>
+          <h2
+            id="contacto-heading"
+            class="mt-3 font-display text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-[1.02] text-white"
+          >
+            Hablemos sobre tu proceso industrial
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-silver-400 sm:text-base">
+            Solicita cotizaciones, fichas técnicas, hojas de seguridad o asesoría para maquila y
+            formulaciones personalizadas directamente con nuestro equipo en Valencia.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-2xl border border-white/10 bg-ink-950/80 p-5">
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-brand-400">
+              Ubicación
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-silver-200">
+              {SITE.contact.addressLine1}
+              <br />
+              {SITE.contact.addressLine2}
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-white/10 bg-ink-950/80 p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-widest text-brand-400">
+                Teléfono
+              </h3>
+              <p class="mt-2">
+                <a
+                  href={SITE.contact.phoneHref}
+                  class="font-display text-lg font-semibold text-white transition-colors hover:text-brand-400"
+                >
+                  {SITE.contact.phone}
+                </a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-ink-950/80 p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-widest text-brand-400">
+                Email
+              </h3>
+              <p class="mt-2">
+                <a
+                  href={SITE.contact.emailHref}
+                  class="text-sm font-semibold text-white break-all transition-colors hover:text-brand-400"
+                >
+                  {SITE.contact.email}
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form
+          id="contact-form"
+          novalidate
+          data-web3forms-key={SITE.web3formsKey}
+          class="rounded-3xl border border-white/10 bg-ink-950 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-10"
+        >
+          <h3 class="font-display text-2xl font-bold text-white sm:text-3xl">
+            Envíanos tu mensaje
+          </h3>
+          <p class="mt-2 text-sm text-silver-400">
+            Los campos marcados con <span class="text-brand-400">*</span> son obligatorios.
+          </p>
+
+          <div class="mt-7 grid gap-6 sm:grid-cols-2">
+            <div class="flex flex-col">
+              <label for="contact-name" class="text-sm font-semibold text-silver-50">
+                Nombre completo <span class="text-brand-400" aria-hidden="true">*</span>
+              </label>
+              <span id="contact-name-hint" class="mt-1 mb-2 text-xs text-silver-400">
+                Indica tu nombre o empresa solicitante.
+              </span>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                minlength="2"
+                autocomplete="name"
+                aria-describedby="contact-name-hint"
+                data-error="contact-name-error"
+                class="field-control rounded-xl border border-white/15 bg-ink-900 px-4 py-3 text-sm text-white placeholder:text-silver-600 focus:border-brand-500 focus:outline-none"
+                placeholder="Ej. María Pérez — Planta Valencia"
+              />
+              <div id="contact-name-error" class="field-error">
+                <span role="img" aria-label="Error">⚠</span>
+                <span>Ingresa tu nombre completo (mínimo 2 caracteres).</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col">
+              <label for="contact-email" class="text-sm font-semibold text-silver-50">
+                Dirección de Email <span class="text-brand-400" aria-hidden="true">*</span>
+              </label>
+              <span id="contact-email-hint" class="mt-1 mb-2 text-xs text-silver-400">
+                Formato esperado: correo@empresa.com
+              </span>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                aria-describedby="contact-email-hint"
+                data-error="contact-email-error"
+                class="field-control rounded-xl border border-white/15 bg-ink-900 px-4 py-3 text-sm text-white placeholder:text-silver-600 focus:border-brand-500 focus:outline-none"
+                placeholder="correo@empresa.com"
+              />
+              <div id="contact-email-error" class="field-error">
+                <span role="img" aria-label="Error">⚠</span>
+                <span>Ingresa un correo electrónico válido (ejemplo@dominio.com).</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col">
+            <label for="contact-phone" class="text-sm font-semibold text-silver-50">
+              Número de Teléfono <span class="text-brand-400" aria-hidden="true">*</span>
+            </label>
+            <span id="contact-phone-hint" class="mt-1 mb-2 text-xs text-silver-400">
+              Incluye código de área o país (ej. +58 412 0000000).
+            </span>
+            <input
+              id="contact-phone"
+              name="phone Number"
+              type="tel"
+              required
+              minlength="7"
+              autocomplete="tel"
+              aria-describedby="contact-phone-hint"
+              data-error="contact-phone-error"
+              class="field-control rounded-xl border border-white/15 bg-ink-900 px-4 py-3 text-sm text-white placeholder:text-silver-600 focus:border-brand-500 focus:outline-none"
+              placeholder="+58 412 000 0000"
+            />
+            <div id="contact-phone-error" class="field-error">
+              <span role="img" aria-label="Error">⚠</span>
+              <span>Ingresa un número de teléfono de contacto (mínimo 7 dígitos).</span>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col">
+            <label for="contact-message" class="text-sm font-semibold text-silver-50">
+              Mensaje <span class="text-brand-400" aria-hidden="true">*</span>
+            </label>
+            <span id="contact-message-hint" class="mt-1 mb-2 text-xs text-silver-400">
+              Describe el compuesto, aplicación, volumen o servicio requerido.
+            </span>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              required
+              minlength="10"
+              aria-describedby="contact-message-hint"
+              data-error="contact-message-error"
+              class="field-control resize-y rounded-xl border border-white/15 bg-ink-900 px-4 py-3 text-sm text-white placeholder:text-silver-600 focus:border-brand-500 focus:outline-none"
+              placeholder="Indícanos el producto, categoría o requerimiento técnico..."
+            ></textarea>
+            <div id="contact-message-error" class="field-error">
+              <span role="img" aria-label="Error">⚠</span>
+              <span>Cuéntanos brevemente tu requerimiento (mínimo 10 caracteres).</span>
+            </div>
+          </div>
+
+          <div
+            id="contact-feedback"
+            role="status"
+            aria-live="polite"
+            class="mt-5 hidden rounded-2xl border px-4 py-3 text-sm font-medium"
+          ></div>
+
+          <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              id="contact-submit"
+              type="submit"
+              data-magnetic
+              class="inline-flex items-center justify-center gap-3 rounded-2xl bg-brand-500 px-7 py-4 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(237,25,57,0.35)] transition-colors duration-200 hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <span id="contact-submit-label">Enviar Mensaje</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <span class="text-xs text-silver-400">
+              Respuesta directa del equipo técnico Vencatalyst.
+            </span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initContactForm } from '../scripts/contact';
+  initContactForm();
+</script>

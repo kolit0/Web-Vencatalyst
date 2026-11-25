@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import quimicoImg from '../assets/img/quimico.jpg';
+---
+
+<section
+  id="hero-section"
+  class="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-ink-950 pt-28 pb-8 sm:pt-32"
+>
+  <div class="pointer-events-none absolute inset-0 z-0">
+    <Image
+      src={quimicoImg}
+      alt="Especialista químico inspeccionando muestra formulada en laboratorio Vencatalyst"
+      widths={[768, 1280, 1920]}
+      sizes="100vw"
+      fetchpriority="high"
+      loading="eager"
+      class="h-full w-full object-cover object-center opacity-35"
+    />
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_32%,rgba(237,25,57,0.22),transparent_55%),linear-gradient(180deg,rgba(5,7,14,0.72)_0%,rgba(5,7,14,0.45)_45%,rgba(5,7,14,0.96)_100%)]"
+    ></div>
+    <div class="bg-arch-grid bg-noise absolute inset-0 opacity-60"></div>
+  </div>
+
+  <canvas
+    id="hero-canvas"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-10 h-full w-full"
+  ></canvas>
+
+  <div class="relative z-20 mx-auto my-auto w-full max-w-7xl px-6 lg:px-10 py-10">
+    <div class="max-w-4xl">
+      <div
+        data-hero-badge
+        class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium tracking-wider text-silver-200 backdrop-blur-md uppercase"
+      >
+        <span class="size-2 rounded-full bg-brand-500 shadow-[0_0_12px_#ed1939]" aria-hidden="true"></span>
+        <span>Industria Química · Valencia, Venezuela</span>
+      </div>
+
+      <h1
+        data-hero-title
+        class="mt-6 font-display text-[clamp(2.65rem,6.6vw,5.75rem)] font-bold leading-[0.96] tracking-tight text-white"
+      >
+        Química de precisión que impulsa la industria
+      </h1>
+
+      <p
+        data-hero-copy
+        class="mt-6 max-w-2xl text-base leading-relaxed text-silver-200 sm:text-lg"
+      >
+        Fabricación de compuestos químicos especializados para agricultura, industria de alimentos,
+        manufactura de pulpa y papel, pinturas, textiles, plásticos, petroquímica, petrolera,
+        centrales azucareros, destilerías, aserraderos y tratamientos de aguas.
+      </p>
+
+      <div data-hero-actions class="mt-9 flex flex-wrap items-center gap-4">
+        <a
+          href="/Productos"
+          data-magnetic
+          class="inline-flex items-center gap-3 rounded-2xl bg-brand-500 px-6 py-4 text-sm font-semibold text-white shadow-[0_14px_40px_rgba(237,25,57,0.42)] transition-colors duration-200 hover:bg-brand-400 sm:text-base"
+        >
+          <span>Explorar Catálogo</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+
+        <a
+          href="/#Servicios"
+          data-magnetic
+          class="inline-flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/5 px-6 py-4 text-sm font-semibold text-white backdrop-blur-md transition-colors duration-200 hover:border-white/40 hover:bg-white/10 sm:text-base"
+        >
+          <span>Nuestros Servicios</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-20 mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <div
+      class="flex flex-col gap-4 border-t border-white/10 pt-5 text-xs text-silver-400 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 uppercase tracking-widest">
+        <span><strong class="text-white font-semibold">06</strong> Líneas Propias</span>
+        <span><strong class="text-white font-semibold">05</strong> Categorías</span>
+        <span>Maquila · I+D · Laboratorio</span>
+      </div>
+      <a
+        href="#Servicios"
+        class="inline-flex items-center gap-2 font-medium text-silver-200 transition-colors hover:text-white"
+      >
+        <span>Deslizar para descubrir</span>
+        <span aria-hidden="true" class="text-brand-400">↓</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initHeroScene } from '../scripts/hero-scene';
+  initHeroScene();
+</script>

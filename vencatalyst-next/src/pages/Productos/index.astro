@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductLines from '../../components/ProductLines.astro';
+import Contact from '../../components/Contact.astro';
+import { CATEGORIES } from '../../data/categories';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`Productos — ${SITE.name}`}
+  description="Explora nuestras categorías de productos químicos especializados: Alimenticio, Industrial, Pinturas, Calderas y Tratamiento de Aguas."
+  canonicalPath="/Productos"
+  currentPath="/Productos"
+>
+  <PageHero
+    title="Catálogo de Productos"
+    eyebrow="5 Divisiones Especializadas"
+    subtitle="Selecciona la industria o aplicación para consultar formulaciones actualizadas en vivo desde nuestra base de datos, con presentaciones, pictogramas de peligro y documentación técnica."
+  />
+
+  <section aria-label="Categorías de productos" class="border-t border-white/10 bg-ink-950 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          CATEGORIES.map((cat) => (
+            <a
+              href={`/Productos/${cat.routeSlug}`}
+              class="spotlight-card reveal-up group flex flex-col justify-between rounded-3xl border border-white/10 bg-ink-900/80 p-8 transition-colors duration-300 hover:border-brand-500/60"
+            >
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold tracking-widest text-brand-400">
+                    CATEGORÍA // {cat.index}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-sm text-white transition-all duration-300 group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </div>
+
+                <h2 class="mt-6 font-display text-3xl font-bold text-white">
+                  {cat.shortLabel}
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-silver-400">{cat.summary}</p>
+              </div>
+
+              <div class="mt-7 flex flex-wrap gap-2 border-t border-white/10 pt-5">
+                {cat.applications.map((app) => (
+                  <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] text-silver-200">
+                    {app}
+                  </span>
+                ))}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ProductLines />
+  <Contact />
+</BaseLayout>
